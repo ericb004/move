@@ -30,6 +30,25 @@ Python 3.10+, standard library only. Nothing to install.
 
 The app registration needs the Microsoft Graph **Application** permission `WindowsUpdates.ReadWrite.All` with admin consent. No read-only permission exists. Delegated won't work for an unattended job. Store the secret as a **masked, protected** CI variable. It expires (max 24 months).
 
+## Running it
+
+Set the variables in the shell, then run from the folder where `state/` and `out/` should live. Both are created **relative to the current folder** unless `--state` / `--outdir` say otherwise. `read -s` keeps secrets off screen and out of shell history. `export` lasts only for that terminal session.
+
+```bash
+# App registration
+export AZURE_TENANT_ID="<tenant-id>"
+export AZURE_CLIENT_ID="<app-client-id>"
+read -s -p "Client secret: " AZURE_CLIENT_SECRET; echo; export AZURE_CLIENT_SECRET
+
+# OR, for a quick test: a token copied from Graph Explorer ("Access token" tab), valid about an hour
+read -s -p "Graph token: " GRAPH_TOKEN; echo; export GRAPH_TOKEN
+
+python3 winpatch_check.py --seed    # first run in this location only
+python3 winpatch_check.py           # every run after
+```
+
+No client secret exists yet. The dev Azure Function uses a managed identity, which only works inside Azure. Until an app registration is created (prod: pending Security approval), test with `GRAPH_TOKEN` or `--input`.
+
 ## Usage
 
 ```bash
