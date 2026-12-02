@@ -1,0 +1,376 @@
+{
+    "@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries(microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions(),microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry/productRevisions())",
+    "@microsoft.graph.tips": "Use $select to choose only the properties your app needs, as this can lead to performance improvements. For example: GET admin/windows/updates/catalog/entries?$select=deployableUntilDateTime,displayName",
+    "value": [
+        {
+            "@odata.type": "#microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry",
+            "id": "62c3167c62fd05ef2429c587c86a73cc234f8288a8a28f776ae3ad342ae83738",
+            "displayName": "11/13/2026 - 2026.11 OOB Update for Windows 10 and later",
+            "deployableUntilDateTime": null,
+            "releaseDateTime": "2026-11-13T00:00:00Z",
+            "isExpeditable": true,
+            "qualityUpdateClassification": "nonSecurity",
+            "catalogName": "2026-11 Cumulative Update for Windows 10 and later",
+            "shortName": "2026.11 OOB",
+            "qualityUpdateCadence": "outOfBand",
+            "cveSeverityInformation": null,
+            "productRevisions@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('62c3167c62fd05ef2429c587c86a73cc234f8288a8a28f776ae3ad342ae83738')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions",
+            "productRevisions": [
+                {
+                    "id": "10.0.22631.7714",
+                    "displayName": "Windows 11, version 23H2, build 22631.7714",
+                    "releaseDateTime": "2026-11-13T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "23H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 22631,
+                        "updateBuildRevision": 7714
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('62c3167c62fd05ef2429c587c86a73cc234f8288a8a28f776ae3ad342ae83738')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.22631.7714')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5136483",
+                        "url": "https://support.microsoft.com/help/5136483"
+                    }
+                }
+            ]
+        },
+        {
+            "@odata.type": "#microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry",
+            "id": "4797396ac0bef61900e11f6921f61e1c4a10b5120791ceee712a5d2cb7f8883d",
+            "displayName": "11/19/2026 - 2026.11 D Update for Windows 10 and later",
+            "deployableUntilDateTime": null,
+            "releaseDateTime": "2026-11-19T00:00:00Z",
+            "isExpeditable": true,
+            "qualityUpdateClassification": "nonSecurity",
+            "catalogName": "2026-11 Cumulative Update Preview for Windows 10 and later",
+            "shortName": "2026.11 D",
+            "qualityUpdateCadence": "monthly",
+            "cveSeverityInformation": null,
+            "productRevisions@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('4797396ac0bef61900e11f6921f61e1c4a10b5120791ceee712a5d2cb7f8883d')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions",
+            "productRevisions": [
+                {
+                    "id": "10.0.28000.3620",
+                    "displayName": "Windows 11, version 26H1, build 28000.3620",
+                    "releaseDateTime": "2026-11-19T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H1",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 28000,
+                        "updateBuildRevision": 3620
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('4797396ac0bef61900e11f6921f61e1c4a10b5120791ceee712a5d2cb7f8883d')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.28000.3620')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132265",
+                        "url": "https://support.microsoft.com/help/5132265"
+                    }
+                },
+                {
+                    "id": "10.0.26200.10075",
+                    "displayName": "Windows 11, version 25H2, build 26200.10075",
+                    "releaseDateTime": "2026-11-19T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "25H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26200,
+                        "updateBuildRevision": 10075
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('4797396ac0bef61900e11f6921f61e1c4a10b5120791ceee712a5d2cb7f8883d')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26200.10075')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132057",
+                        "url": "https://support.microsoft.com/help/5132057"
+                    }
+                },
+                {
+                    "id": "10.0.26300.10075",
+                    "displayName": "Windows 11, version 26H2, build 26300.10075",
+                    "releaseDateTime": "2026-11-19T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26300,
+                        "updateBuildRevision": 10075
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('4797396ac0bef61900e11f6921f61e1c4a10b5120791ceee712a5d2cb7f8883d')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26300.10075')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132057",
+                        "url": "https://support.microsoft.com/help/5132057"
+                    }
+                }
+            ]
+        },
+        {
+            "@odata.type": "#microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry",
+            "id": "b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b",
+            "displayName": "11/10/2026 - 2026.11 B SecurityUpdate for Windows 10 and later",
+            "deployableUntilDateTime": null,
+            "releaseDateTime": "2026-11-10T00:00:00Z",
+            "isExpeditable": true,
+            "qualityUpdateClassification": "security",
+            "catalogName": "2026-11 Cumulative Update for Windows 10 and later",
+            "shortName": "2026.11 B",
+            "qualityUpdateCadence": "monthly",
+            "cveSeverityInformation": {
+                "maxSeverity": "critical",
+                "maxBaseScore": 10
+            },
+            "productRevisions@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions",
+            "productRevisions": [
+                {
+                    "id": "10.0.28000.3501",
+                    "displayName": "Windows 11, version 26H1, build 28000.3501",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H1",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 28000,
+                        "updateBuildRevision": 3501
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.28000.3501')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132059",
+                        "url": "https://support.microsoft.com/help/5132059"
+                    }
+                },
+                {
+                    "id": "10.0.26200.9911",
+                    "displayName": "Windows 11, version 25H2, build 26200.9911",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": true,
+                    "version": "25H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26200,
+                        "updateBuildRevision": 9911
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26200.9911')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132043",
+                        "url": "https://support.microsoft.com/help/5132043"
+                    }
+                },
+                {
+                    "id": "10.0.26300.9974",
+                    "displayName": "Windows 11, version 26H2, build 26300.9974",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26300,
+                        "updateBuildRevision": 9974
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26300.9974')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132061",
+                        "url": "https://support.microsoft.com/help/5132061"
+                    }
+                },
+                {
+                    "id": "10.0.26200.9974",
+                    "displayName": "Windows 11, version 25H2, build 26200.9974",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "25H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26200,
+                        "updateBuildRevision": 9974
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26200.9974')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132061",
+                        "url": "https://support.microsoft.com/help/5132061"
+                    }
+                },
+                {
+                    "id": "10.0.26100.9911",
+                    "displayName": "Windows 11, version 24H2, build 26100.9911",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": true,
+                    "version": "24H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26100,
+                        "updateBuildRevision": 9911
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26100.9911')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132043",
+                        "url": "https://support.microsoft.com/help/5132043"
+                    }
+                },
+                {
+                    "id": "10.0.26100.9974",
+                    "displayName": "Windows 11, version 24H2, build 26100.9974",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "24H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26100,
+                        "updateBuildRevision": 9974
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26100.9974')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132061",
+                        "url": "https://support.microsoft.com/help/5132061"
+                    }
+                },
+                {
+                    "id": "10.0.19045.7846",
+                    "displayName": "Windows 10, version 22H2, build 19045.7846",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "22H2",
+                    "product": "Windows 10",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 19045,
+                        "updateBuildRevision": 7846
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.19045.7846')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5131096",
+                        "url": "https://support.microsoft.com/help/5131096"
+                    }
+                },
+                {
+                    "id": "10.0.26300.9911",
+                    "displayName": "Windows 11, version 26H2, build 26300.9911",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": true,
+                    "version": "26H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26300,
+                        "updateBuildRevision": 9911
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.26300.9911')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5132043",
+                        "url": "https://support.microsoft.com/help/5132043"
+                    }
+                },
+                {
+                    "id": "10.0.22631.7711",
+                    "displayName": "Windows 11, version 23H2, build 22631.7711",
+                    "releaseDateTime": "2026-11-10T00:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "23H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 22631,
+                        "updateBuildRevision": 7711
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('b6ca318b3f4516feb47bf93747aba157e36384b4d1c3b74b61f094d5907de28b')/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('10.0.22631.7711')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5131087",
+                        "url": "https://support.microsoft.com/help/5131087"
+                    }
+                }
+            ]
+        },
+        {
+            "@odata.type": "#microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry",
+            "id": "bf79344298c34ed3f688085ca108228bec19389b4e694ef12336b20dffd3cfca",
+            "displayName": "11/19/2026 - 2026.11 D Update for DotNet",
+            "deployableUntilDateTime": null,
+            "releaseDateTime": "2026-11-19T18:00:00Z",
+            "catalogName": "2026-11 DotNet update",
+            "shortName": "2026.11 D",
+            "qualityUpdateCadence": "monthly",
+            "qualityUpdateClassification": "nonSecurity",
+            "cveSeverityInformation": null,
+            "productRevisions@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('bf79344298c34ed3f688085ca108228bec19389b4e694ef12336b20dffd3cfca')/microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions",
+            "productRevisions": [
+                {
+                    "id": "28000.1",
+                    "displayName": "Windows 11, version 26H1, build 28000.1",
+                    "releaseDateTime": "2026-11-19T18:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H1",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 28000,
+                        "updateBuildRevision": 1
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('bf79344298c34ed3f688085ca108228bec19389b4e694ef12336b20dffd3cfca')/microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('28000.1')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5137005",
+                        "url": "https://support.microsoft.com/help/5137005"
+                    }
+                },
+                {
+                    "id": "26200.1",
+                    "displayName": "Windows 11, version 25H2, build 26200.1",
+                    "releaseDateTime": "2026-11-19T18:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "25H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26200,
+                        "updateBuildRevision": 1
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('bf79344298c34ed3f688085ca108228bec19389b4e694ef12336b20dffd3cfca')/microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('26200.1')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5137003",
+                        "url": "https://support.microsoft.com/help/5137003"
+                    }
+                },
+                {
+                    "id": "26300.1",
+                    "displayName": "Windows 11, version 26H2, build 26300.1",
+                    "releaseDateTime": "2026-11-19T18:00:00Z",
+                    "isHotpatchUpdate": false,
+                    "version": "26H2",
+                    "product": "Windows 11",
+                    "osBuild": {
+                        "majorVersion": 10,
+                        "minorVersion": 0,
+                        "buildNumber": 26300,
+                        "updateBuildRevision": 1
+                    },
+                    "knowledgeBaseArticle@odata.context": "https://graph.microsoft.com/beta/$metadata#admin/windows/updates/catalog/entries('bf79344298c34ed3f688085ca108228bec19389b4e694ef12336b20dffd3cfca')/microsoft.graph.windowsUpdates.dotNetUpdateCatalogEntry/microsoft.graph.windowsUpdates.qualityUpdateCatalogEntry/productRevisions('26300.1')/knowledgeBaseArticle/$entity",
+                    "knowledgeBaseArticle": {
+                        "id": "KB5137006",
+                        "url": "https://support.microsoft.com/help/5137006"
+                    }
+                }
+            ]
+        }
+    ]
+}
