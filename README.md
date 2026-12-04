@@ -1,78 +1,107 @@
 # winpatch_check
 
-Checks Microsoft's Windows Update catalog for new **Windows and .NET security updates** and writes **one JSON file per run** covering everything new, ready to open one ServiceNow change. Each update is reported **once**.
+Finds new **Windows and .NET security updates** in Microsoft's update catalog and writes them to **one JSON file**, ready for opening one ServiceNow change. Each update is reported once. If nothing is new, no file is written.
 
-Python 3.10+, standard library only. Nothing to install.
-
-## Files
+Needs Python 3.10 or later. There is nothing to install.
 
 | File | Purpose |
 |---|---|
 | `winpatch_check.py` | The script |
-| `glossary.md` | What each key in the output JSON means |
-| `sample-catalog.json` | Saved real Graph response (Nov 2026) for testing without API access |
+| `glossary.md` | What each key in the JSON file means |
+| `sample-catalog.json` | Real catalog data from November 2026, for testing without API access |
 
-## How it decides what's new
+## Try it without API access
 
-1. **Lookback:** fetch catalog entries released since midnight UTC, `--lookback-days` ago (default 7). The window is generous on purpose, so late catalog entries and missed runs are still caught.
-2. **Rule:** keep only Windows quality or .NET entries classified `security`. Preview (D), non-security OOB, feature, recovery and driver updates are ignored.
-3. **State:** skip anything already in the state file (`state/handled.json`). The key is `catalogId_releaseDate`, because Microsoft reuses catalog IDs across out-of-band releases.
-4. **Hand-off:** write `out/change-request-<UTC>.json` (never overwritten), **then** record the updates in the state file. If nothing is new, no file is written.
+```bash
+T=/tmp/winpatch-test
+python3 winpatch_check.py --input sample-catalog.json --state $T/handled.json --outdir $T/out --seed --lookback-days 0
+python3 winpatch_check.py --input sample-catalog.json --state $T/handled.json --outdir $T/out --lookback-days 3650
+```
 
-**Seed (first use only):** `--seed` records whatever is in the window **without** writing a file, so the first real run doesn't open a change for old patches. Without a state file the script refuses to run unless `--seed` is given.
+The second command writes a sample change file to `/tmp/winpatch-test/out`. Run it again and it reports "nothing new".
 
-## Credentials
+## Production setup
 
-| Env var | Use |
+### 1. Set the credentials
+
+Set these environment variables wherever the job runs:
+
+| Variable | Value |
 |---|---|
-| `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | App registration (normal use) |
-| `GRAPH_TOKEN` | A ready-made access token (testing only) |
+| `AZURE_TENANT_ID` | Directory (tenant) ID |
+| `AZURE_CLIENT_ID` | Application (client) ID, **not** the Object ID |
+| `AZURE_CLIENT_SECRET` | The app registration's client secret. Keep it in a secret store, never in the repo. |
 
-The app registration needs the Microsoft Graph **Application** permission `WindowsUpdates.ReadWrite.All` with admin consent. No read-only permission exists. Delegated won't work for an unattended job. Store the secret as a **masked, protected** CI variable. It expires (max 24 months).
+The app registration needs the Microsoft Graph **Application** permission `WindowsUpdates.ReadWrite.All`, with admin consent. Microsoft offers no read-only version.
 
-## Running it
-
-Set the variables in the shell, then run from the folder where `state/` and `out/` should live. Both are created **relative to the current folder** unless `--state` / `--outdir` say otherwise. `read -s` keeps secrets off screen and out of shell history. `export` lasts only for that terminal session.
+To set them by hand in a terminal, without showing the secret:
 
 ```bash
-# App registration
 export AZURE_TENANT_ID="<tenant-id>"
-export AZURE_CLIENT_ID="<app-client-id>"
+export AZURE_CLIENT_ID="<client-id>"
 read -s -p "Client secret: " AZURE_CLIENT_SECRET; echo; export AZURE_CLIENT_SECRET
-
-# OR, for a quick test: a token copied from Graph Explorer ("Access token" tab), valid about an hour
-read -s -p "Graph token: " GRAPH_TOKEN; echo; export GRAPH_TOKEN
-
-python3 winpatch_check.py --seed    # first run in this location only
-python3 winpatch_check.py           # every run after
 ```
 
-No client secret exists yet. The dev Azure Function uses a managed identity, which only works inside Azure. Until an app registration is created (prod: pending Security approval), test with `GRAPH_TOKEN` or `--input`.
+### 2. Choose a permanent location for the state file
 
-## Usage
+The state file, `handled.json`, is the script's memory of which updates it has already reported. **It must survive between runs.** If jobs start with a clean disk, put it on persistent storage.
+
+By default it is written to `state/handled.json` in the folder you run from. Use `--state` to set a fixed path.
+
+### 3. Seed, once
 
 ```bash
-# Test with no API access
-python3 winpatch_check.py --input sample-catalog.json --lookback-days 60 --seed   # first time
-python3 winpatch_check.py --input sample-catalog.json --lookback-days 60          # -> nothing new
-
-# Real use
-python3 winpatch_check.py --seed      # once, on first setup
-python3 winpatch_check.py             # every run after that (e.g. hourly)
+python3 winpatch_check.py --seed --state /permanent/path/handled.json --outdir /permanent/path/out
 ```
 
-Options (env var in brackets): `--state` [`WINPATCH_STATE`], `--outdir` [`WINPATCH_OUTDIR`], `--lookback-days` [`WINPATCH_LOOKBACK_DAYS`], `--seed`, `--input`.
+This marks the last 7 days of updates as already handled and writes no change file, so you don't open a change for old patches. It also tests your credentials: if sign-in or the permission fails, nothing is saved.
 
-**Output:** stdout = path of the file written (empty if none). Logs go to stderr.
-**Exit codes:** `0` OK (file or nothing new), `1` error (Graph, file, etc.), `2` setup problem (no credentials, not seeded).
+**Seed before Patch Tuesday, not just after it.** Otherwise the new release is marked as handled and never gets a change file. If you have to seed in the week after a release, add `--lookback-days 0` and do it at least one day (UTC) after the release date. The next normal run then reports that release.
 
-## ⚠️ The state file must persist between runs
+### 4. Schedule the normal run, hourly
 
-It's the script's memory. If it's lost, run `--seed` again. Otherwise the script refuses to start, which is deliberate so it never re-reports old patches. In GitLab CI, job workspaces and caches are **not** reliable storage. Keep `state/handled.json` somewhere durable (a fixed runner path, a shared drive, object storage), and point `--state` at it. Don't commit it to the repo.
+```bash
+python3 winpatch_check.py --state /permanent/path/handled.json --outdir /permanent/path/out
+```
 
-## Status
+**Never schedule the command with `--seed`.** It would mark every new update as handled without writing a change file.
 
-- Tested offline against real catalog data; output matches the dev Azure Function byte-for-byte in `updates`.
-- **Prod Graph access is not yet granted.** It needs an app registration in the prod tenant plus Security approval for the permission above. Until then, use `--input` or dev-tenant credentials.
-- Source API is **Graph beta** only (`/admin/windows/updates/catalog/entries`). No v1.0 exists.
-- Known gap: standalone add-ons not in the catalog (e.g. KB5135385) aren't detected.
+## How it decides what is new
+
+1. **Look back:** get everything released in the last 7 days. The overlap between runs catches late catalog entries and covers outages of up to a week.
+2. **Filter:** keep Windows and .NET updates classified as `security`. Previews, feature updates, drivers and non-security fixes are ignored.
+3. **Compare:** drop anything already in the state file.
+4. **Write:** save the rest to `change-request-<UTC time>.json`, then add them to the state file.
+
+## Reference
+
+| Option | Environment variable | Default | Purpose |
+|---|---|---|---|
+| `--state` | `WINPATCH_STATE` | `state/handled.json` | State file |
+| `--outdir` | `WINPATCH_OUTDIR` | `out` | Folder for change files |
+| `--lookback-days` | `WINPATCH_LOOKBACK_DAYS` | `7` | Days to look back, from midnight UTC |
+| `--seed` | | | First run only: record updates, write no change file |
+| `--input` | | | Read a saved catalog response instead of calling Microsoft |
+
+**Output:** the path of the new change file is printed to stdout, or nothing if there isn't one. Logs go to stderr.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Success, whether or not there was anything new |
+| `1` | The run failed, for example on sign-in, the API or a file |
+| `2` | Setup problem: credentials not set, or not seeded yet |
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `State file ... not found` | Not seeded yet, or the file was lost. Check the path, then seed (step 3). |
+| `Token request failed` | Wrong tenant ID, client ID or secret, or the secret has expired. |
+| `Graph error 403` | The app is missing the permission or admin consent (step 1). |
+
+For a quick manual test, you can set `GRAPH_TOKEN` to your own access token from Graph Explorer. It lasts about an hour and **overrides the app credentials**, so unset it afterwards.
+
+## Known limits
+
+- The catalog API is only available in Microsoft Graph **beta**, so Microsoft could change it.
+- Standalone updates that Microsoft leaves out of the catalog, such as KB5135385, are not detected.
