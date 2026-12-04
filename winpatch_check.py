@@ -17,8 +17,8 @@ stdout: the path of the hand-off file written (empty if none). Logs go to stderr
 Credentials (env vars), first match wins:
   GRAPH_TOKEN                                   ready-made access token (testing only)
   AZURE_TENANT_ID + AZURE_CLIENT_ID + AZURE_CLIENT_SECRET   app registration (client credentials)
-App registration needs Microsoft Graph APPLICATION permission WindowsUpdates.ReadWrite.All
-(admin consent). There is no read-only alternative.
+App registration needs Microsoft Graph APPLICATION permission WindowsUpdates.Read.All
+(admin consent).
 """
 import argparse
 import datetime as dt

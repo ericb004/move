@@ -32,7 +32,7 @@ Set these environment variables wherever the job runs:
 | `AZURE_CLIENT_ID` | Application (client) ID, **not** the Object ID |
 | `AZURE_CLIENT_SECRET` | The app registration's client secret. Keep it in a secret store, never in the repo. |
 
-The app registration needs the Microsoft Graph **Application** permission `WindowsUpdates.ReadWrite.All`, with admin consent. Microsoft offers no read-only version.
+The app registration needs the Microsoft Graph **Application** permission `WindowsUpdates.Read.All`, with admin consent.
 
 To set them by hand in a terminal, without showing the secret:
 
